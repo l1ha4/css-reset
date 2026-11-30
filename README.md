@@ -10,12 +10,6 @@
 import '@l1ha4/css-reset/global-reset.css'
 ```
 
-Для контейнеров с атрибутом `data-dev-multitool` доступен отдельный файл.
-
-```js
-import '@l1ha4/css-reset/dev-multitool.css'
-```
-
 В обычной HTML-странице можно подключить `src/reset/global-reset.css` через `<link rel="stylesheet">`. Сохраните структуру каталога `src/reset`, чтобы относительные импорты загружались.
 
 ## Разработка

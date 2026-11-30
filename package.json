@@ -9,8 +9,7 @@
   "style": "./src/reset/global-reset.css",
   "exports": {
     ".": "./src/reset/global-reset.css",
-    "./global-reset.css": "./src/reset/global-reset.css",
-    "./dev-multitool.css": "./src/reset/dev-multitool.css"
+    "./global-reset.css": "./src/reset/global-reset.css"
   },
   "files": [
     "src/reset"
