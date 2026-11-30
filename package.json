@@ -1,0 +1,34 @@
+{
+  "name": "@l1ha4/css-reset",
+  "version": "0.1.0",
+  "description": "Стили сброса стандартного оформления HTML-элементов",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "style": "./src/reset/global-reset.css",
+  "exports": {
+    ".": "./src/reset/global-reset.css",
+    "./global-reset.css": "./src/reset/global-reset.css",
+    "./dev-multitool.css": "./src/reset/dev-multitool.css"
+  },
+  "files": [
+    "src/reset"
+  ],
+  "scripts": {
+    "prepare": "husky",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:css:fix": "stylelint \"src/**/*.css\" --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "husky": "^9.1.7",
+    "prettier": "^3.6.2",
+    "stylelint": "^17.16.0",
+    "stylelint-config-clean-order": "^10.0.0",
+    "stylelint-order": "^8.1.3"
+  }
+}

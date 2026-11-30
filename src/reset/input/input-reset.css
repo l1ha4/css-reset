@@ -1,0 +1,65 @@
+/* :where() обнуляет специфичность селектора, поэтому стили компонента легко переопределяют сброс. */
+:where(
+  input:not([type]),
+  input[type=''],
+  input[type='text'],
+  input[type='email'],
+  input[type='number'],
+  input[type='password'],
+  input[type='search'],
+  input[type='tel'],
+  input[type='url']
+) {
+  /* Базовый сброс уже задаёт box-sizing, margin, padding и border. */
+  /* Убираем скругление углов. */
+  border-radius: 0;
+
+  /* Наследуем параметры шрифта и цвет текста от родительского элемента. */
+  font: inherit;
+  color: inherit;
+  /* Убираем системное оформление поля. Префикс нужен для старых версий Safari. */
+  -webkit-appearance: none;
+  appearance: none;
+
+  /* Делаем фон прозрачным. */
+  background: transparent;
+  /* Убираем стандартную обводку при фокусе. */
+  outline: none;
+  /* Убираем тень поля. */
+  box-shadow: none;
+}
+
+/* В Firefox числовое поле выглядит как текстовое, без кнопок изменения значения. */
+:where(input[type='number']) {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* В браузерах на Blink и WebKit убираем оформление стрелок числового поля и их отступы. */
+:where(input[type='number'])::-webkit-inner-spin-button,
+:where(input[type='number'])::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Скрываем служебное оформление поля поиска и кнопку очистки запроса. */
+:where(input[type='search'])::-webkit-search-decoration,
+:where(input[type='search'])::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Скрываем встроенную кнопку показа пароля в Microsoft Edge. */
+:where(input[type='password'])::-ms-reveal {
+  display: none;
+}
+
+/* Скрываем кнопку очистки поля в старых версиях Edge. Для неё нужен отдельный селектор. */
+:where(input)::-ms-clear {
+  display: none;
+}
+
+/* Убираем дополнительную прозрачность текста подсказки. */
+:where(input)::placeholder {
+  opacity: 1;
+}

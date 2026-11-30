@@ -1,0 +1,19 @@
+/* Нулевая специфичность :where() позволяет компонентам переопределять сброс. */
+:where(button, input[type='button'], input[type='submit'], input[type='reset']) {
+  cursor: pointer;
+
+  /* Базовый сброс уже задаёт box-sizing, margin, padding и border. */
+  /* Убираем скругление углов. */
+  border-radius: 0;
+
+  /* Наследуем параметры шрифта и цвет текста от родительского элемента. */
+  font: inherit;
+  color: inherit;
+  /* Убираем системное оформление кнопки. Префикс нужен для старых версий Safari. */
+  -webkit-appearance: none;
+  appearance: none;
+
+  /* Делаем фон прозрачным и убираем тень. */
+  background: transparent;
+  box-shadow: none;
+}

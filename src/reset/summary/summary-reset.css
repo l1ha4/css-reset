@@ -1,0 +1,7 @@
+:where(summary) {
+  list-style: none;
+}
+
+:where(summary)::-webkit-details-marker {
+  display: none;
+}

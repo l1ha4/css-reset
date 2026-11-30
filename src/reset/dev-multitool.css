@@ -1,0 +1,28 @@
+:where([data-dev-multitool], [data-dev-multitool] *) {
+  box-sizing: border-box;
+}
+
+:where([data-dev-multitool] h3, [data-dev-multitool] h4) {
+  margin: 0;
+}
+
+:where([data-dev-multitool] button) {
+  cursor: pointer;
+
+  padding: 0;
+  border: 0;
+
+  font: inherit;
+  color: inherit;
+
+  appearance: none;
+  background: transparent;
+}
+
+:where([data-dev-multitool] summary) {
+  list-style: none;
+}
+
+:where([data-dev-multitool] summary)::-webkit-details-marker {
+  display: none;
+}
