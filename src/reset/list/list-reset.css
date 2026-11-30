@@ -1,0 +1,3 @@
+:where(ul, ol) {
+  list-style: none;
+}
