@@ -1,0 +1,32 @@
+.example-content {
+  padding: 1rem;
+}
+
+.example-stack {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  inline-size: 100%;
+}
+
+.example-field {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.example-field-frame {
+  padding: 0.25rem;
+  border: 1px dashed var(--preview-border);
+}
+
+.example-image-frame {
+  overflow: auto;
+  inline-size: min(100%, 14rem);
+  border: 1px dashed var(--preview-border);
+}
+
+.example-state-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}

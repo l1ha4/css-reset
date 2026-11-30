@@ -1,0 +1,41 @@
+#storybook-root:not([hidden]),
+.docs-story {
+  --preview-surface: #111111;
+  --preview-text: #c9cccf;
+  --preview-panel-background: #202226;
+  --preview-border: #3b4048;
+
+  font-family: 'Inter', sans-serif;
+  color: var(--preview-text);
+  color-scheme: dark;
+  background-color: var(--preview-surface) !important;
+}
+
+:root[data-preview-theme='light'] :is(#storybook-root:not([hidden]), .docs-story) {
+  --preview-surface: #f7f8fa;
+  --preview-text: #171717;
+  --preview-panel-background: #ffffff;
+  --preview-border: #d9dee7;
+
+  color-scheme: light;
+}
+
+#storybook-root:not([hidden]) {
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  padding: 16px;
+}
+
+#storybook-docs .docs-story {
+  box-sizing: border-box;
+  padding: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #storybook-root:not([hidden]),
+  .docs-story {
+    transition-property: background-color, color;
+    transition-duration: 240ms;
+    transition-timing-function: ease-out;
+  }
+}
