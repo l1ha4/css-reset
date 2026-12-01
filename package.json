@@ -6,12 +6,16 @@
   "engines": {
     "node": ">=22.12.0"
   },
-  "style": "./src/reset/global-reset.css",
+  "style": "./src/reset/app-reset.css",
+  "bin": {
+    "css-reset": "./bin/css-reset.mjs"
+  },
   "exports": {
-    ".": "./src/reset/global-reset.css",
-    "./global-reset.css": "./src/reset/global-reset.css"
+    ".": "./src/reset/app-reset.css",
+    "./app-reset.css": "./src/reset/app-reset.css"
   },
   "files": [
+    "bin",
     "src/reset"
   ],
   "scripts": {
