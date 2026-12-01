@@ -21,7 +21,7 @@ const source = fileURLToPath(new URL('../src/reset/', import.meta.url))
 const resets = 'src/styles/resets/'
 const manifestPath = resets + '.css-reset.json'
 const app = 'src/styles/app.css'
-const wrapper = resets + 'app-resets.css'
+const legacyWrapper = resets + 'app-resets.css'
 const hash = data => createHash('sha256').update(data).digest('hex')
 
 async function stat(file) {
@@ -90,16 +90,6 @@ async function makePlan(command) {
   if (command === 'update' && !manifest)
     throw new Error('Манифест отсутствует. Запустите css-reset init.')
   const previous = previousFiles(manifest)
-  if (Object.hasOwn(previous, 'global-reset.css')) {
-    for (const file of [app, wrapper]) {
-      const css = (await contents(file))?.toString('utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-      if (css && /@import\s*(?:url\(\s*)?["']?[^'";)\s]*\bglobal-reset\.css\b/i.test(css)) {
-        throw new Error(
-          'В ' + file + ' замените в импорте global-reset.css на app-reset.css и повторите команду.'
-        )
-      }
-    }
-  }
   const entries = await readdir(source, { recursive: true, withFileTypes: true })
   const names = entries
     .filter(entry => entry.isFile() && entry.name.endsWith('.css'))
@@ -145,11 +135,28 @@ async function makePlan(command) {
     }
     plan(file, before, after)
   }
-  if (command === 'init') {
-    if (!(await contents(wrapper))) plan(wrapper, null, Buffer.from("@import './app-reset.css';\n"))
-    const before = await contents(app)
-    plan(app, before, withResetImport(before ?? Buffer.alloc(0)))
+  const appBefore = await contents(app)
+  const { content, usesLegacyWrapper } = withResetImport(appBefore ?? Buffer.alloc(0))
+  if (
+    usesLegacyWrapper ||
+    Object.hasOwn(previous, 'app-reset.css') ||
+    Object.hasOwn(previous, 'global-reset.css')
+  ) {
+    const before = await contents(legacyWrapper)
+    if (before) {
+      const css = before.toString('utf8').trim()
+      if (/^@import\s+(['"])\.\/(?:app|global)-reset\.css\1\s*;$/.test(css)) {
+        plan(legacyWrapper, before, null)
+      } else {
+        throw new Error(
+          'Перенесите свои правила и импорты из ' +
+            legacyWrapper +
+            ' в app.css или отдельный файл, затем удалите старый app-resets.css и повторите команду.'
+        )
+      }
+    }
   }
+  plan(app, appBefore, content)
   const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url)))
   plan(manifestPath, manifest, Buffer.from(JSON.stringify({ version, files }, null, 2) + '\n'))
   return { changes, conflicts }
