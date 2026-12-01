@@ -2,6 +2,14 @@
   "name": "@l1ha4/css-reset",
   "version": "0.1.0",
   "description": "Стили сброса стандартного оформления HTML-элементов",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/l1ha4/css-reset.git"
+  },
+  "homepage": "https://github.com/l1ha4/css-reset#readme",
+  "bugs": {
+    "url": "https://github.com/l1ha4/css-reset/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
